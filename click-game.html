@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click Game</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #1e1e2f;
+    color: white;
+    padding-top: 80px;
+  }
+  h1 {
+    font-size: 2em;
+  }
+  #score {
+    font-size: 3em;
+    margin: 20px 0;
+  }
+  #timer {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+  button {
+    font-size: 1.5em;
+    padding: 20px 40px;
+    border-radius: 12px;
+    border: none;
+    background: #00c2a8;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #00a892;
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 1.3em;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Click the button before time runs out!</h1>
+  <div id="timer">Time left: 10</div>
+  <div id="score">Score: 0</div>
+  <button id="clickButton" onclick="addPoint()">Click me!</button>
+  <div id="message"></div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10;
+    let gameOver = false;
+
+    function addPoint() {
+      if (gameOver) return;
+      score++;
+      document.getElementById("score").textContent = "Score: " + score;
+    }
+
+    function tick() {
+      if (gameOver) return;
+      timeLeft--;
+      document.getElementById("timer").textContent = "Time left: " + timeLeft;
+
+      if (timeLeft <= 0) {
+        gameOver = true;
+        document.getElementById("clickButton").disabled = true;
+        document.getElementById("message").textContent =
+          "Game over! Final score: " + score;
+        return;
+      }
+      setTimeout(tick, 1000);
+    }
+
+    tick();
+  </script>
+
+</body>
+</html>
